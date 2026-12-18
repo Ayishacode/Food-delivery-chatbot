@@ -9,6 +9,7 @@ cnx = mysql.connector.connect(
     password=os.getenv("DB_PASSWORD", ""),
     database=os.getenv("DB_NAME", "pandeyji_eatery"),
     port=int(os.getenv("DB_PORT", "3306"))
+    ssl_disabled=False
 )
 
 # Function to call the MySQL stored procedure and insert an order item

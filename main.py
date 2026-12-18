@@ -8,7 +8,11 @@ import generic_helper
 
 app = FastAPI()
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 
+@app.get("/")
+async def root():
+    return RedirectResponse(url="/frontend/home.html")
 app.mount("/frontend", StaticFiles(directory="frontend"), name="frontend")
 
 inprogress_orders = {}
